@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Памятка о гигиене сна и календарь сна</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="badge">Проект по биологии · АНО ПОО ММКЦТ «Академия ТОП»</span>
+      <h1>Памятка о гигиене сна и календарь сна</h1>
+      <p class="subtitle">
+        Интерактивная памятка и календарь сна для студентов: отмечай вечерние шаги и
+        часы сна по дням, чтобы следить за средним режимом.
+      </p>
+
+      <div class="progress-card" aria-live="polite">
+        <div class="progress-top">
+          <span id="progress-label">Выполнено шагов: 0 из 5</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn-secondary" id="reset-btn">Сбросить отметки</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="calendar-card" aria-label="Календарь сна">
+        <div class="calendar-top">
+          <div>
+            <h2>Календарь сна</h2>
+            <p class="calendar-hint">Нажми на дату и укажи часы сна</p>
+          </div>
+          <div class="month-nav">
+            <button type="button" class="nav-btn" id="prev-month" aria-label="Предыдущий месяц">‹</button>
+            <span id="month-title" class="month-title">Декабрь 2026</span>
+            <button type="button" class="nav-btn" id="next-month" aria-label="Следующий месяц">›</button>
+          </div>
+        </div>
+
+        <div class="weekdays" aria-hidden="true">
+          <span>Пн</span>
+          <span>Вт</span>
+          <span>Ср</span>
+          <span>Чт</span>
+          <span>Пт</span>
+          <span>Сб</span>
+          <span>Вс</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="day-editor" id="day-editor">
+          <div class="editor-header">
+            <span id="selected-date-label">Выбран день: —</span>
+            <button type="button" class="btn-secondary" id="delete-day-btn">Очистить день</button>
+          </div>
+
+          <div class="quick-hours" role="group" aria-label="Быстрый выбор часов сна">
+            <button type="button" class="hour-chip" data-hours="4.5">4 ч</button>
+            <button type="button" class="hour-chip" data-hours="5.5">5 ч</button>
+            <button type="button" class="hour-chip" data-hours="6.5">6 ч</button>
+            <button type="button" class="hour-chip" data-hours="7.5">7 ч</button>
+            <button type="button" class="hour-chip" data-hours="8.5">8 ч</button>
+          </div>
+
+          <form class="hours-form" id="hours-form">
+            <label for="hours-input">Или введи точно (ч):</label>
+            <input id="hours-input" type="number" min="0" max="16" step="0.5" placeholder="7.5">
+            <button type="submit" class="toggle-btn">Сохранить</button>
+          </form>
+        </div>
+
+        <div class="status-banner is-empty" id="status-banner" aria-live="polite">
+          <div class="status-avg" id="status-avg">Средний сон за месяц: пока нет отметок</div>
+          <p class="status-text" id="status-text">
+            Отметь хотя бы один день в календаре, чтобы увидеть оценку режима сна.
+          </p>
+        </div>
+      </section>
+
+      <section class="steps-section" aria-label="Шаги правила 10–3–2–1">
+        <article class="step-card" data-step="10">
+          <div class="step-header">
+            <div class="step-pill">За 10 часов</div>
+            <button type="button" class="toggle-btn" aria-pressed="false">Отметить</button>
+          </div>
+          <h2>Отказ от кофе, крепкого чая и энергетиков</h2>
+          <p class="step-desc">
+            Кофеин временно блокирует рецепторы аденозина, но не останавливает его
+            накопление. Отказ за 10 часов позволяет аденозину свободно связаться с
+            рецепторами к вечеру.
+          </p>
+          <button type="button" class="details-btn" aria-expanded="false">Зачем это мозгу?</button>
+          <div class="details-box" hidden>
+            Когда действие стимулятора заканчивается, накопленный медиатор резко
+            снижает концентрацию внимания и усиливает усталость.
+          </div>
+        </article>
+
+        <article class="step-card" data-step="3">
+          <div class="step-header">
+            <div class="step-pill">За 3 часа</div>
+            <button type="button" class="toggle-btn" aria-pressed="false">Отметить</button>
+          </div>
+          <h2>Завершение плотного ужина и интенсивных тренировок</h2>
+          <p class="step-desc">
+            Организму нужно время, чтобы снизить температуру тела и нагрузку на
+            пищеварение перед переходом к медленному сну.
+          </p>
+          <button type="button" class="details-btn" aria-expanded="false">Зачем это мозгу?</button>
+          <div class="details-box" hidden>
+            Спокойный пульс и снижение температуры облегчают плавный переход от
+            бодрствования к первой стадии медленного сна (N1).
+          </div>
+        </article>
+
+        <article class="step-card" data-step="2">
+          <div class="step-header">
+            <div class="step-pill">За 2 часа</div>
+            <button type="button" class="toggle-btn" aria-pressed="false">Отметить</button>
+          </div>
+          <h2>Окончание сложной учёбы и отладки кода</h2>
+          <p class="step-desc">
+            Завершение аналитических задач снижает уровень кортизола и вечернее
+            когнитивное возбуждение коры больших полушарий.
+          </p>
+          <button type="button" class="details-btn" aria-expanded="false">Зачем это мозгу?</button>
+          <div class="details-box" hidden>
+            Префронтальная кора особенно чувствительна к дефициту сна: отдых перед
+            отбоем помогает удерживать точность внимания и рабочую память на следующий день.
+          </div>
+        </article>
+
+        <article class="step-card" data-step="1">
+          <div class="step-header">
+            <div class="step-pill">За 1 час</div>
+            <button type="button" class="toggle-btn" aria-pressed="false">Отметить</button>
+          </div>
+          <h2>Тёплый режим экрана или отказ от гаджетов</h2>
+          <p class="step-desc">
+            Коротковолновый синий свет экранов тормозит вечернюю секрецию мелатонина
+            эпифизом и сдвигает момент естественного засыпания.
+          </p>
+          <button type="button" class="details-btn" aria-expanded="false">Зачем это мозгу?</button>
+          <div class="details-box" hidden>
+            Своевременная выработка мелатонина сохраняет поздние утренние циклы сна,
+            богатые быстрой фазой и стадией сонных веретён.
+          </div>
+        </article>
+
+        <article class="step-card" data-step="morning">
+          <div class="step-header">
+            <div class="step-pill">Ежедневно утром</div>
+            <button type="button" class="toggle-btn" aria-pressed="false">Отметить</button>
+          </div>
+          <h2>Подъём в пределах одного часа в будни и выходные</h2>
+          <p class="step-desc">
+            Постоянное время пробуждения стабилизирует циркадный ритм и защищает
+            от эффекта социального джетлага в начале учебной недели.
+          </p>
+          <button type="button" class="details-btn" aria-expanded="false">Зачем это мозгу?</button>
+          <div class="details-box" hidden>
+            Сдвиг подъёма в выходные на 2,5–4 часа затрудняет засыпание в ночь с
+            воскресенья на понедельник и закрепляет недельный долг сна.
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Автор проекта: Мозуль Арина, группа РПО26 · Руководитель: Буслаева Ирина Эдуардовна · г. Владимир, 2026</p>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sleep_calendar_entries_v1';
+    const monthNames = [
+      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+    ];
+
+    const today = new Date();
+    const todayKey = formatKey(today.getFullYear(), today.getMonth(), today.getDate());
+    let viewYear = today.getFullYear();
+    let viewMonth = today.getMonth();
+    let selectedKey = todayKey;
+    let sleepData = loadSleepData();
+
+    const calendarGrid = document.getElementById('calendar-grid');
+    const monthTitle = document.getElementById('month-title');
+    const selectedDateLabel = document.getElementById('selected-date-label');
+    const hoursInput = document.getElementById('hours-input');
+    const hoursForm = document.getElementById('hours-form');
+    const deleteDayBtn = document.getElementById('delete-day-btn');
+    const statusBanner = document.getElementById('status-banner');
+    const statusAvg = document.getElementById('status-avg');
+    const statusText = document.getElementById('status-text');
+
+    function formatKey(year, month, day) {
+      const m = String(month + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    function isFutureKey(key) {
+      return key > todayKey;
+    }
+
+    function formatHumanDate(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return `${d} ${monthNames[m - 1].toLowerCase()} ${y}`;
+    }
+
+    function formatHours(num) {
+      return Number(num).toFixed(1).replace('.0', '').replace('.', ',');
+    }
+
+    function getLevel(hours) {
+      if (hours >= 7) return 'good';
+      if (hours >= 6) return 'mid';
+      return 'bad';
+    }
+
+    function loadSleepData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        const cleaned = {};
+        Object.entries(parsed).forEach(([key, val]) => {
+          if (!isFutureKey(key)) {
+            cleaned[key] = val;
+          }
+        });
+        return cleaned;
+      } catch {
+        return {};
+      }
+    }
+
+    function saveSleepData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sleepData));
+      } catch {
+      }
+    }
+
+    function renderCalendar() {
+      monthTitle.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+      calendarGrid.innerHTML = '';
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const offset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < offset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day-cell is-placeholder';
+        calendarGrid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = formatKey(viewYear, viewMonth, day);
+        const future = isFutureKey(key);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-cell';
+
+        if (future) {
+          btn.disabled = true;
+          btn.classList.add('is-future');
+          btn.title = 'Будущий день нельзя отметить';
+        } else if (key === selectedKey) {
+          btn.classList.add('is-selected');
+        }
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'day-num';
+        numSpan.textContent = day;
+        btn.appendChild(numSpan);
+
+        if (!future && sleepData[key] !== undefined) {
+          const val = sleepData[key];
+          btn.classList.add(`is-${getLevel(val)}`);
+          const badge = document.createElement('span');
+          badge.className = 'day-hours';
+          badge.textContent = `${formatHours(val)} ч`;
+          btn.appendChild(badge);
+        }
+
+        if (!future) {
+          btn.addEventListener('click', () => {
+            selectedKey = key;
+            renderCalendar();
+            syncEditor();
+          });
+        }
+
+        calendarGrid.appendChild(btn);
+      }
+    }
+
+    function syncEditor() {
+      selectedDateLabel.textContent = `Выбран день: ${formatHumanDate(selectedKey)}`;
+      const currentVal = sleepData[selectedKey];
+      hoursInput.value = currentVal !== undefined ? currentVal : '';
+    }
+
+    function updateStatusBanner() {
+      const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-`;
+      const monthValues = Object.entries(sleepData)
+        .filter(([key]) => key.startsWith(monthPrefix) && !isFutureKey(key))
+        .map(([, val]) => Number(val));
+
+      statusBanner.classList.remove('is-empty', 'is-good', 'is-mid', 'is-bad');
+
+      if (monthValues.length === 0) {
+        statusBanner.classList.add('is-empty');
+        statusAvg.textContent = 'Средний сон за месяц: пока нет отметок';
+        statusText.textContent = 'Отметь хотя бы один день в календаре, чтобы увидеть оценку режима сна.';
+        return;
+      }
+
+      const avg = monthValues.reduce((sum, v) => sum + v, 0) / monthValues.length;
+      const level = getLevel(avg);
+      statusAvg.textContent = `Средний сон (${monthValues.length} дн.): ${formatHours(avg)} ч`;
+      statusBanner.classList.add(`is-${level}`);
+
+      if (level === 'good') {
+        statusText.textContent = 'У вас хороший режим сна';
+      } else if (level === 'mid') {
+        statusText.textContent = 'У вас средний режим сна';
+      } else {
+        statusText.textContent = 'У вас плохой режим сна, стоит спать побольше';
+      }
+    }
+
+    function setDayHours(hours) {
+      if (isFutureKey(selectedKey)) return;
+      if (Number.isNaN(hours) || hours < 0 || hours > 16) return;
+      sleepData[selectedKey] = Math.round(hours * 10) / 10;
+      saveSleepData();
+      renderCalendar();
+      syncEditor();
+      updateStatusBanner();
+    }
+
+    document.querySelectorAll('.hour-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        setDayHours(Number(chip.dataset.hours));
+      });
+    });
+
+    hoursForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (hoursInput.value === '') return;
+      setDayHours(Number(hoursInput.value));
+    });
+
+    deleteDayBtn.addEventListener('click', () => {
+      if (isFutureKey(selectedKey)) return;
+      delete sleepData[selectedKey];
+      saveSleepData();
+      renderCalendar();
+      syncEditor();
+      updateStatusBanner();
+    });
+
+    document.getElementById('prev-month').addEventListener('click', () => {
+      viewMonth -= 1;
+      if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear -= 1;
+      }
+      renderCalendar();
+      updateStatusBanner();
+    });
+
+    document.getElementById('next-month').addEventListener('click', () => {
+      viewMonth += 1;
+      if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear += 1;
+      }
+      renderCalendar();
+      updateStatusBanner();
+    });
+
+    const cards = Array.from(document.querySelectorAll('.step-card'));
+    const progressLabel = document.getElementById('progress-label');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressFill = document.getElementById('progress-fill');
+    const resetBtn = document.getElementById('reset-btn');
+
+    function updateProgress() {
+      const doneCount = cards.filter((card) => card.classList.contains('is-done')).length;
+      const total = cards.length;
+      const percent = Math.round((doneCount / total) * 100);
+      progressLabel.textContent = `Выполнено шагов: ${doneCount} из ${total}`;
+      progressPercent.textContent = `${percent}%`;
+      progressFill.style.width = `${percent}%`;
+    }
+
+    cards.forEach((card) => {
+      const toggleBtn = card.querySelector('.toggle-btn');
+      const detailsBtn = card.querySelector('.details-btn');
+      const detailsBox = card.querySelector('.details-box');
+
+      toggleBtn.addEventListener('click', () => {
+        const isDone = card.classList.toggle('is-done');
+        toggleBtn.setAttribute('aria-pressed', String(isDone));
+        toggleBtn.textContent = isDone ? 'Готово' : 'Отметить';
+        updateProgress();
+      });
+
+      detailsBtn.addEventListener('click', () => {
+        const isOpen = !detailsBox.hidden;
+        detailsBox.hidden = isOpen;
+        detailsBtn.setAttribute('aria-expanded', String(!isOpen));
+        detailsBtn.textContent = isOpen ? 'Зачем это мозгу?' : 'Скрыть пояснение';
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      cards.forEach((card) => {
+        card.classList.remove('is-done');
+        const toggleBtn = card.querySelector('.toggle-btn');
+        toggleBtn.setAttribute('aria-pressed', 'false');
+        toggleBtn.textContent = 'Отметить';
+      });
+      updateProgress();
+    });
+
+    renderCalendar();
+    syncEditor();
+    updateStatusBanner();
+    updateProgress();
+  </script>
+</body>
+</html>
